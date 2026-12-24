@@ -301,7 +301,7 @@ function setupSimpleNavigation(){
  const firstSection=[...wrap.children].find(n=>n.classList.contains('section'));
  if(firstSection)firstSection.before(groupsRoot);else box.after(groupsRoot);
  // Keep the dashboard essentials visible; the detailed sections now live inside four clear drawers.
- const topNav=wrap.querySelector('.nav'); if(topNav)topNav.remove();
+ const topNav=document.querySelector('.nav'); if(topNav)topNav.remove();
 }
 function openSimpleGroup(id){
  const d=document.getElementById('menu-'+id);if(!d)return;
