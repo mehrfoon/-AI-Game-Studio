@@ -3,6 +3,7 @@ package com.mehrfoon.businessempire;
 import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebSettings;
+import android.webkit.WebChromeClient;
 import android.webkit.WebView;
 import android.view.Window;
 import android.view.WindowManager;
@@ -20,6 +21,7 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setSupportZoom(false);
         view.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
+        view.setWebChromeClient(new WebChromeClient());
         view.loadUrl("file:///android_asset/index.html");
         setContentView(view);
     }
