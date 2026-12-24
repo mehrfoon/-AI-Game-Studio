@@ -46,6 +46,33 @@ html.lite-mode .stat,html.lite-mode .panel,html.lite-mode .shop{box-shadow:none}
 html.lite-mode .shop{transition:none}
 html.lite-mode .btn{box-shadow:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Lightweight offline isometric city view */
+.city-panel{margin-top:18px;padding:13px;overflow:hidden}
+.city-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.city-top b{font-size:13px}
+.city-top small{font-size:10px;color:var(--muted)}
+.city-stage-wrap{height:235px;position:relative;overflow:hidden;border:1px solid #294b53;border-radius:13px;background:radial-gradient(ellipse at 50% 35%,#284b4b 0%,#1a343b 55%,#12252e 100%);perspective:650px;touch-action:pan-y}
+.city-stage{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(7deg) rotateY(-9deg) scale(.92);transition:transform .35s ease}
+.city-ground{position:absolute;left:8%;top:12%;width:84%;height:76%;border-radius:16px;background:linear-gradient(135deg,#31534e,#284943);transform:rotate(-7deg) skewY(4deg);box-shadow:inset 0 0 0 2px rgba(160,209,171,.08)}
+.city-road{position:absolute;height:17px;width:120%;left:-10%;top:54%;background:#25343a;border-top:2px solid #60716e;border-bottom:2px solid #60716e;transform:rotate(-13deg);opacity:.95}
+.city-road:after{content:"";position:absolute;left:0;right:0;top:7px;border-top:1px dashed #d0b979}
+.city-block{position:absolute;width:84px;height:105px;transform-style:preserve-3d}
+.city-block:nth-of-type(1){left:13%;top:12%}.city-block:nth-of-type(2){left:57%;top:8%}.city-block:nth-of-type(3){left:35%;top:51%}.city-block:nth-of-type(4){left:72%;top:53%}
+.city-building{position:absolute;inset:0;filter:drop-shadow(4px 7px 2px rgba(0,0,0,.2))}
+.city-front,.city-side,.city-roof{position:absolute}
+.city-front{left:7px;top:27px;width:58px;height:70px;background:linear-gradient(150deg,#6b9b82,#376653);clip-path:polygon(0 18%,100% 0,100% 82%,0 100%)}
+.city-side{left:65px;top:27px;width:22px;height:70px;background:linear-gradient(90deg,#24483f,#193a37);clip-path:polygon(0 0,100% 17%,100% 100%,0 82%)}
+.city-roof{left:7px;top:9px;width:80px;height:36px;background:linear-gradient(135deg,#b2c8a1,#658d76);clip-path:polygon(0 52%,28% 0,100% 25%,72% 100%)}
+.city-window{position:absolute;z-index:2;left:20px;top:49px;width:12px;height:17px;background:#f3d58a;box-shadow:23px -4px 0 #f3d58a,0 25px 0 #b9d5bd,23px 21px 0 #b9d5bd;opacity:.88}
+.city-label{position:absolute;top:100px;left:-8px;width:105px;text-align:center;font-size:9px;color:#e5f2e9;text-shadow:0 1px 3px #10201e;white-space:nowrap}
+.city-empty{position:absolute;left:42%;top:27%;width:48px;height:38px;background:linear-gradient(145deg,#55786a,#34584e);clip-path:polygon(0 28%,50% 0,100% 28%,100% 82%,50% 100%,0 82%);opacity:.5}
+.city-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.city-controls .btn{min-width:94px}
+.city-caption{font-size:10px;color:var(--muted);line-height:1.7}
+html.lite-mode .city-stage{transition:none}
+@media(max-width:380px){.city-stage-wrap{height:210px}.city-block{transform:scale(.84);transform-origin:top left}.city-controls .btn{min-width:78px}}
+
 </style></head><body>
 <header><div class="brand">BUSINESS EMPIRE · IRAN</div><div class="head"><h1>داشبورد مدیریت</h1><div class="day" id="day">روز ۱</div></div><div class="muted" style="margin-top:7px;font-size:11px">گروه اقتصادی شما · مشهد</div></header>
 <div class="wrap">
@@ -57,6 +84,21 @@ html.lite-mode .btn{box-shadow:none}
 <div class="stat"><span>بدهی</span><strong id="debt">۰ تومان</strong></div>
 <div class="stat"><span>تعداد کارکنان</span><strong id="staff">۰ نفر</strong></div><div class="stat"><span>ارزش املاک</span><strong id="propertyValue">۰ تومان</strong></div>
 </div>
+
+<div class="panel city-panel">
+ <div class="city-top"><div><b>نمای شهر اقتصادی شما</b><br><small id="citySummary">در حال آماده‌سازی شهر...</small></div><span class="day">نمای ایزومتریک</span></div>
+ <div class="city-stage-wrap" aria-label="نمای سه‌بعدی سبک شهر اقتصادی">
+  <div class="city-stage" id="cityStage">
+   <div class="city-ground"></div><div class="city-road"></div>
+   <div class="city-empty" style="left:44%;top:24%"></div>
+   <div class="city-empty" style="left:18%;top:68%"></div>
+   <div class="city-empty" style="left:77%;top:68%"></div>
+   <div id="cityBuildings"></div>
+  </div>
+ </div>
+ <div class="city-controls"><button class="btn alt" onclick="rotateCity(-1)">چرخش چپ</button><span class="city-caption">با خرید و توسعه کسب‌وکارها، شهر شما رشد می‌کند.</span><button class="btn alt" onclick="rotateCity(1)">چرخش راست</button></div>
+</div>
+
 <div class="section"><h2>کسب‌وکارهای من</h2><small id="owned">۰ واحد فعال</small></div>
 <div id="businesses"></div>
 <div class="section"><h2>املاک و مستغلات من</h2><small id="propertyCount">۰ ملک</small></div>
@@ -112,6 +154,26 @@ function borrow(){const amount=10000000;if(s.debt+amount*1.12>50000000){alert('�
 function repay(){if(s.debt<=0){alert('بدهی فعالی ندارید.');return}if(s.cash<=0){alert('موجودی نقد برای بازپرداخت کافی نیست.');return}const amount=Math.min(5000000,s.debt,s.cash);if(!confirm('مبلغ '+fmt(amount)+' از بدهی پرداخت شود؟'))return;s.cash-=amount;s.debt-=amount;log('بازپرداخت داوطلبانه بدهی: '+fmt(amount));render()}
 function hire(){if(!s.owned.length){alert('ابتدا یک کسب‌وکار بخرید.');return}let wage=650000;if(s.cash<(s.staff+1)*650000*30){alert('برای پرداخت یک ماه حقوق، نقدینگی کافی نیست.');return}s.staff++;s.cost=dailyCost();log('یک فروشنده با حقوق روزانه ۶۵۰ هزار تومان استخدام شد.');render()}
 function nextDay(){let revenue=s.properties.reduce((a,p)=>a+propertyOffers[p.i].rent,0)+(s.contract?contracts[s.contract.i].revenue:0);for(let x of s.owned){let o=offers[x.i];let r=Math.round(o.rev*(1+0.18*((x.level||1)-1))*(1+Math.min(s.staff,10)*.04)*(0.88+Math.random()*.24));revenue+=r}let expense=dailyCost();let net=revenue-expense;s.cash+=net;s.profit=net;s.cost=expense;s.history.unshift({day:s.day,revenue,expense,net});if(s.contract){s.contract.daysLeft--;if(s.contract.daysLeft<=0){log('قرارداد «'+contracts[s.contract.i].name+'» با موفقیت به پایان رسید.');s.contract=null}else{log('روز باقی‌مانده قرارداد: '+s.contract.daysLeft)}}s.history=s.history.slice(0,7);s.day++;s.prices=s.prices.map((p)=>Math.round(Math.max(1000000,p*(.985+Math.random()*.03))));if(s.cash<0){const d=-s.cash;s.debt+=d;s.cash=0;log('کسری '+fmt(d)+' به بدهی اضافه شد.')} log('فروش '+fmt(revenue)+'، هزینه '+fmt(expense)+'، سود خالص '+fmt(net)+'.');save();render()}
-function render(){document.getElementById('cash').textContent=fmt(s.cash);document.getElementById('assets').textContent=fmt(s.owned.reduce((a,x)=>a+x.cost,0)+s.properties.reduce((a,p)=>a+p.cost,0));document.getElementById('propertyValue').textContent=fmt(s.properties.reduce((a,p)=>a+p.cost,0));document.getElementById('propertyCount').textContent=s.properties.length.toLocaleString('fa-IR')+' ملک';document.getElementById('myProperties').innerHTML=s.properties.length?s.properties.map(p=>{const o=propertyOffers[p.i];return '<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>اجاره روزانه '+fmt(o.rent)+' · هزینه نگهداری '+fmt(o.expense)+'</small><br><small>ارزش دفتری '+fmt(p.cost)+'</small></div><button class="btn alt" onclick="sellProperty('+p.i+')">فروش</button></div>'}).join(''):'<div class="panel muted">هنوز ملکی ندارید.</div>';document.getElementById('activeContract').textContent=s.contract?'قرارداد فعال: '+contracts[s.contract.i].name+' · '+s.contract.daysLeft+' روز باقی‌مانده · درآمد روزانه '+fmt(contracts[s.contract.i].revenue)+' · هزینه روزانه '+fmt(contracts[s.contract.i].expense):'قرارداد فعالی ندارید.';document.getElementById('contractMarket').innerHTML=contracts.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>'+o.days+' روز · درآمد '+fmt(o.revenue)+' در روز · هزینه '+fmt(o.expense)+' در روز</small><br><small class="gold">هزینه شروع '+fmt(o.fee)+'</small></div><button class="btn" '+(s.contract?'disabled':'')+' onclick="acceptContract('+i+')">'+(s.contract?'در انتظار':'پذیرش قرارداد')+'</button></div>').join('');document.getElementById('propertyMarket').innerHTML=propertyOffers.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>اجاره روزانه '+fmt(o.rent)+' · نگهداری '+fmt(o.expense)+'</small><br><small class="gold">'+fmt(o.price)+'</small></div><button class="btn" '+(s.properties.some(p=>p.i===i)?'disabled':'')+' onclick="buyProperty('+i+')">'+(s.properties.some(p=>p.i===i)?'خریداری شد':'خرید ملک')+'</button></div>').join('');document.getElementById('debt').textContent=fmt(s.debt);document.getElementById('staff').textContent=s.staff.toLocaleString('fa-IR')+' نفر';document.getElementById('profit').textContent=fmt(s.profit);document.getElementById('cost').textContent=fmt(s.cost);document.getElementById('day').textContent='روز '+s.day;document.getElementById('owned').textContent=s.owned.length.toLocaleString('fa-IR')+' واحد فعال';document.getElementById('businesses').innerHTML=s.owned.length?s.owned.map(x=>{let o=offers[x.i],level=x.level||1,upgradePrice=Math.round(o.price*.15*level);return '<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+' · سطح '+level+'/۵</b><small>درآمد پایه: '+fmt(o.rev)+' · ارزش دفتری: '+fmt(x.cost)+'</small></div><button class="btn alt" '+(level>=5?'disabled':'')+' onclick="upgrade('+x.i+')">'+(level>=5?'حداکثر':'ارتقا '+fmt(upgradePrice))+'</button><button class="btn alt" onclick="sell('+x.i+')">فروش</button></div>'}).join(''):'<div class="panel muted">هنوز کسب‌وکاری خریداری نکرده‌اید. از فرصت‌های پایین شروع کنید.</div>';document.getElementById('market').innerHTML=offers.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>'+o.desc+'</small><br><small class="gold">'+fmt(s.prices[i])+'</small></div><button class="btn" '+(s.owned.some(x=>x.i===i)?'disabled':'')+' onclick="buy('+i+')">'+(s.owned.some(x=>x.i===i)?'خریداری شد':'خرید')+'</button></div>').join('');document.getElementById('history').innerHTML=s.history.length?s.history.map(x=>'روز '+x.day+' · فروش '+fmt(x.revenue)+' · هزینه '+fmt(x.expense)+' · سود '+fmt(x.net)).join('<br>'):'هنوز گزارشی ثبت نشده است.';document.getElementById('log').innerHTML=s.logs.map(x=>'• '+x).join('<br>');save()}
+
+let cityRotation=0;
+function rotateCity(direction){
+ cityRotation=(cityRotation+direction*18+360)%360;
+ const stage=document.getElementById('cityStage');
+ if(stage)stage.style.transform='rotateX(7deg) rotateY('+((cityRotation%72)-36)+'deg) scale(.92)';
+}
+function renderCity(){
+ const root=document.getElementById('cityBuildings');
+ const summary=document.getElementById('citySummary');
+ if(!root||!summary)return;
+ const items=[];
+ s.owned.forEach(x=>items.push({name:offers[x.i].name,icon:offers[x.i].icon,level:x.level||1}));
+ s.properties.forEach(p=>items.push({name:propertyOffers[p.i].name,icon:propertyOffers[p.i].icon,level:p.level||1}));
+ const palette=['#6b9b82','#7390a8','#a18b65','#8c83a9'];
+ root.innerHTML=items.slice(0,4).map((item,i)=>'<div class="city-block" style="left:'+([10,57,34,73][i])+'%;top:'+([10,8,52,52][i])+'%"><div class="city-building"><div class="city-roof" style="background:linear-gradient(135deg,#c2d2ad,'+palette[i]+')"></div><div class="city-front" style="background:linear-gradient(150deg,'+palette[i]+',#294e46)"></div><div class="city-side"></div><div class="city-window"></div></div><div class="city-label">'+item.icon+' '+item.name+' · سطح '+item.level+'</div></div>').join('');
+ if(items.length>4)summary.textContent=items.length.toLocaleString('fa-IR')+' دارایی فعال · نمایش ۴ ساختمان نخست';
+ else summary.textContent=items.length?items.length.toLocaleString('fa-IR')+' دارایی در شهر شما':'شهر آماده توسعه است؛ اولین کسب‌وکار را بخرید.';
+}
+
+function render(){renderCity();document.getElementById('cash').textContent=fmt(s.cash);document.getElementById('assets').textContent=fmt(s.owned.reduce((a,x)=>a+x.cost,0)+s.properties.reduce((a,p)=>a+p.cost,0));document.getElementById('propertyValue').textContent=fmt(s.properties.reduce((a,p)=>a+p.cost,0));document.getElementById('propertyCount').textContent=s.properties.length.toLocaleString('fa-IR')+' ملک';document.getElementById('myProperties').innerHTML=s.properties.length?s.properties.map(p=>{const o=propertyOffers[p.i];return '<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>اجاره روزانه '+fmt(o.rent)+' · هزینه نگهداری '+fmt(o.expense)+'</small><br><small>ارزش دفتری '+fmt(p.cost)+'</small></div><button class="btn alt" onclick="sellProperty('+p.i+')">فروش</button></div>'}).join(''):'<div class="panel muted">هنوز ملکی ندارید.</div>';document.getElementById('activeContract').textContent=s.contract?'قرارداد فعال: '+contracts[s.contract.i].name+' · '+s.contract.daysLeft+' روز باقی‌مانده · درآمد روزانه '+fmt(contracts[s.contract.i].revenue)+' · هزینه روزانه '+fmt(contracts[s.contract.i].expense):'قرارداد فعالی ندارید.';document.getElementById('contractMarket').innerHTML=contracts.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>'+o.days+' روز · درآمد '+fmt(o.revenue)+' در روز · هزینه '+fmt(o.expense)+' در روز</small><br><small class="gold">هزینه شروع '+fmt(o.fee)+'</small></div><button class="btn" '+(s.contract?'disabled':'')+' onclick="acceptContract('+i+')">'+(s.contract?'در انتظار':'پذیرش قرارداد')+'</button></div>').join('');document.getElementById('propertyMarket').innerHTML=propertyOffers.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>اجاره روزانه '+fmt(o.rent)+' · نگهداری '+fmt(o.expense)+'</small><br><small class="gold">'+fmt(o.price)+'</small></div><button class="btn" '+(s.properties.some(p=>p.i===i)?'disabled':'')+' onclick="buyProperty('+i+')">'+(s.properties.some(p=>p.i===i)?'خریداری شد':'خرید ملک')+'</button></div>').join('');document.getElementById('debt').textContent=fmt(s.debt);document.getElementById('staff').textContent=s.staff.toLocaleString('fa-IR')+' نفر';document.getElementById('profit').textContent=fmt(s.profit);document.getElementById('cost').textContent=fmt(s.cost);document.getElementById('day').textContent='روز '+s.day;document.getElementById('owned').textContent=s.owned.length.toLocaleString('fa-IR')+' واحد فعال';document.getElementById('businesses').innerHTML=s.owned.length?s.owned.map(x=>{let o=offers[x.i],level=x.level||1,upgradePrice=Math.round(o.price*.15*level);return '<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+' · سطح '+level+'/۵</b><small>درآمد پایه: '+fmt(o.rev)+' · ارزش دفتری: '+fmt(x.cost)+'</small></div><button class="btn alt" '+(level>=5?'disabled':'')+' onclick="upgrade('+x.i+')">'+(level>=5?'حداکثر':'ارتقا '+fmt(upgradePrice))+'</button><button class="btn alt" onclick="sell('+x.i+')">فروش</button></div>'}).join(''):'<div class="panel muted">هنوز کسب‌وکاری خریداری نکرده‌اید. از فرصت‌های پایین شروع کنید.</div>';document.getElementById('market').innerHTML=offers.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>'+o.desc+'</small><br><small class="gold">'+fmt(s.prices[i])+'</small></div><button class="btn" '+(s.owned.some(x=>x.i===i)?'disabled':'')+' onclick="buy('+i+')">'+(s.owned.some(x=>x.i===i)?'خریداری شد':'خرید')+'</button></div>').join('');document.getElementById('history').innerHTML=s.history.length?s.history.map(x=>'روز '+x.day+' · فروش '+fmt(x.revenue)+' · هزینه '+fmt(x.expense)+' · سود '+fmt(x.net)).join('<br>'):'هنوز گزارشی ثبت نشده است.';document.getElementById('log').innerHTML=s.logs.map(x=>'• '+x).join('<br>');save()}
 load();render();
 </script></body></html>
