@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101820"><title>امپراتوری کسب‌وکار</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf2f4;font-family:Tahoma,Arial,sans-serif;font-size:14px}header{padding:22px 18px 16px;background:linear-gradient(135deg,#1d303b,#14232c);border-bottom:1px solid #344955}small,.muted{color:#9aadb8}.brand{font-size:12px;letter-spacing:1px;color:#8fb6a5}.head{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.head h1{font-size:21px;margin:0}.day{background:#263b45;padding:7px 11px;border-radius:20px;font-size:12px}.wrap{padding:14px;max-width:680px;margin:auto}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat,.panel,.shop{background:#192a34;border:1px solid #2b414c;border-radius:13px;padding:13px}.stat span{display:block;color:#9aadb8;font-size:11px;margin-bottom:8px}.stat strong{font-size:17px}.green{color:#80c6a5}.gold{color:#e6bd70}.section{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.section h2{font-size:15px;margin:0}.section small{font-size:11px}.shop{display:flex;gap:12px;align-items:center;margin-bottom:9px}.ico{width:44px;height:44px;border-radius:11px;background:#263f49;display:grid;place-items:center;font-size:22px;flex-shrink:0}.shopinfo{flex:1;min-width:0}.shopinfo b{display:block;font-size:13px;margin-bottom:5px}.shopinfo small{font-size:11px}.btn{border:0;border-radius:9px;padding:10px 12px;background:#477b68;color:white;font-weight:bold;font-family:inherit;font-size:12px}.btn:disabled{background:#34434a;color:#819098}.btn.alt{background:#2b414c}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.log{font-size:11px;line-height:2;color:#b5c5cc;max-height:105px;overflow:auto}.nav{position:sticky;bottom:0;background:#14232c;border-top:1px solid #2b414c;padding:10px 14px;display:flex;justify-content:space-around;color:#9aadb8;font-size:11px}.nav b{color:#80c6a5}.notice{font-size:11px;color:#9aadb8;line-height:1.8;margin-top:14px}
+</style></head><body>
+<header><div class="brand">BUSINESS EMPIRE · IRAN</div><div class="head"><h1>داشبورد مدیریت</h1><div class="day" id="day">روز ۱</div></div><div class="muted" style="margin-top:7px;font-size:11px">گروه اقتصادی شما · مشهد</div></header>
+<div class="wrap">
+<div class="stats">
+<div class="stat"><span>موجودی نقد</span><strong id="cash">۱۰۰٬۰۰۰٬۰۰۰ تومان</strong></div>
+<div class="stat"><span>ارزش دارایی‌ها</span><strong id="assets">۰ تومان</strong></div>
+<div class="stat"><span>سود خالص امروز</span><strong class="green" id="profit">۰ تومان</strong></div>
+<div class="stat"><span>هزینه روزانه</span><strong id="cost">۰ تومان</strong></div>
+</div>
+<div class="section"><h2>کسب‌وکارهای من</h2><small id="owned">۰ واحد فعال</small></div>
+<div id="businesses"></div>
+<div class="section"><h2>فرصت‌های سرمایه‌گذاری</h2><small>خرید با یک لمس</small></div>
+<div id="market"></div>
+<div class="section"><h2>مدیریت روزانه</h2><small>پایان روز و ثبت حساب‌ها</small></div>
+<div class="panel">
+<div class="actions"><button class="btn" onclick="nextDay()">پایان روز و محاسبه سود</button><button class="btn alt" onclick="hire()">استخدام فروشنده</button></div>
+<div class="notice">هر روز فروش، حقوق و هزینه‌ها محاسبه می‌شوند. قیمت بازار کمی تغییر می‌کند. پیشرفت بازی به‌صورت خودکار روی گوشی ذخیره می‌شود.</div>
+</div>
+<div class="section"><h2>دفتر حسابداری</h2><small>آخرین رویدادها</small></div>
+<div class="panel log" id="log">بازی آغاز شد. سرمایه اولیه شما ۱۰۰ میلیون تومان است.</div>
+<div class="notice">نسخه آزمایشی ۰.۱ · کاملاً آفلاین · ذخیره محلی</div>
+</div>
+<div class="nav"><b>داشبورد</b><span>کسب‌وکار</span><span>بازار</span><span>گزارش‌ها</span></div>
+<script>
+const fmt=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
+let s={cash:100000000,day:1,staff:0,profit:0,cost:0,owned:[],logs:['بازی آغاز شد؛ سرمایه اولیه ۱۰۰ میلیون تومان.'],prices:[45000000,72000000,125000000]};
+const offers=[{name:'مغازه لوازم جانبی موبایل',desc:'فروش روزانه متوسط · حاشیه سود ۲۲٪',price:45000000,icon:'📱',rev:6800000,expense:2100000},{name:'فروشگاه کامپیوتر',desc:'فروش روزانه متوسط · حاشیه سود ۱۸٪',price:72000000,icon:'💻',rev:10500000,expense:3900000},{name:'کارگاه مونتاژ قطعات',desc:'تولید محدود · حاشیه سود ۲۵٪',price:125000000,icon:'🏭',rev:18500000,expense:7200000}];
+function save(){try{localStorage.setItem('be-save',JSON.stringify(s))}catch(e){}}
+function load(){try{let x=JSON.parse(localStorage.getItem('be-save'));if(x)s=x}catch(e){}}
+function log(t){s.logs.unshift('روز '+s.day+' : '+t);s.logs=s.logs.slice(0,8)}
+function buy(i){let o=offers[i],p=s.prices[i];if(s.cash<p){alert('موجودی نقد کافی نیست.');return}if(s.owned.some(x=>x.i===i)){alert('این کسب‌وکار را قبلاً خریده‌اید.');return}s.cash-=p;s.owned.push({i});log(o.name+' با مبلغ '+fmt(p)+' خریداری شد.');render()}
+function hire(){if(!s.owned.length){alert('ابتدا یک کسب‌وکار بخرید.');return}let wage=650000;if(s.cash<wage*30){alert('برای پرداخت یک ماه حقوق، نقدینگی کافی نیست.');return}s.staff++;s.cost=wage;log('یک فروشنده با حقوق روزانه ۶۵۰ هزار تومان استخدام شد.');render()}
+function nextDay(){let revenue=0,expense=s.staff*650000;for(let x of s.owned){let o=offers[x.i];let r=o.rev*(0.88+Math.random()*.24);revenue+=r;expense+=o.expense}let net=revenue-expense;s.cash+=net;s.profit=net;s.cost=expense;s.day++;s.prices=s.prices.map((p)=>Math.max(1000000,p*(.985+Math.random()*.03)));log('فروش '+fmt(revenue)+'، هزینه '+fmt(expense)+'، سود خالص '+fmt(net)+'.');save();render()}
+function render(){document.getElementById('cash').textContent=fmt(s.cash);document.getElementById('assets').textContent=fmt(s.owned.reduce((a,x)=>a+s.prices[x.i],0));document.getElementById('profit').textContent=fmt(s.profit);document.getElementById('cost').textContent=fmt(s.cost);document.getElementById('day').textContent='روز '+s.day;document.getElementById('owned').textContent=s.owned.length.toLocaleString('fa-IR')+' واحد فعال';document.getElementById('businesses').innerHTML=s.owned.length?s.owned.map(x=>{let o=offers[x.i];return '<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>درآمد روزانه تخمینی: '+fmt(o.rev)+'</small></div><span class="green">فعال</span></div>'}).join(''):'<div class="panel muted">هنوز کسب‌وکاری خریداری نکرده‌اید. از فرصت‌های پایین شروع کنید.</div>';document.getElementById('market').innerHTML=offers.map((o,i)=>'<div class="shop"><div class="ico">'+o.icon+'</div><div class="shopinfo"><b>'+o.name+'</b><small>'+o.desc+'</small><br><small class="gold">'+fmt(s.prices[i])+'</small></div><button class="btn" '+(s.owned.some(x=>x.i===i)?'disabled':'')+' onclick="buy('+i+')">'+(s.owned.some(x=>x.i===i)?'خریداری شد':'خرید')+'</button></div>').join('');document.getElementById('log').innerHTML=s.logs.map(x=>'• '+x).join('<br>');save()}
+load();render();
+</script></body></html>
