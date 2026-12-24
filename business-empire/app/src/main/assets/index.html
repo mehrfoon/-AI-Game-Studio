@@ -162,7 +162,7 @@ html.lite-mode .city-stage{transition:none}
 <div class="section"><h2>ترازنامه و حساب سود و زیان</h2><small>تفکیک نقدینگی، دارایی‌ها، بدهی و عملکرد آخرین روز</small></div><div class="panel" id="accountingBoard">هنوز روزی بسته نشده است.</div><div class="section"><h2>گزارش عملکرد</h2><small>۷ روز اخیر</small></div>
 <div class="panel log" id="history">هنوز گزارشی ثبت نشده است.</div>
 <div class="section"><h2>دفتر حسابداری</h2><small>آخرین رویدادها</small></div>
-<div class="panel log" id="log">بازی آغاز شد. سرمایه اولیه شما ۸ میلیون تومان و یک مغازه فرسوده است.</div>
+<div class="panel log" id="log">بازی آغاز شد. سرمایه اولیه شما ۳۰ میلیون تومان و یک مغازه فرسوده است.</div>
 <div class="notice">نسخه توسعه ۰.۴ · ۱۱ حوزه کسب‌وکار + ۵ نوع ملک · کاملاً آفلاین · ذخیره محلی</div>
 </div>
 <div class="nav"><b>داشبورد</b><span>کسب‌وکار</span><span>بازار</span><span>گزارش‌ها</span></div>
@@ -178,7 +178,7 @@ html.lite-mode .city-stage{transition:none}
  document.documentElement.dataset.performance=lite?'balanced':'high';
 })();
 const fmt=n=>Math.round(n).toLocaleString('fa-IR')+' تومان';
-let s={cash:8000000,day:1,staff:0,employees:[],jobAds:[],applicants:[],usedListings:[],usedItems:[],phoneChats:[],phoneTab:'market',profit:0,cost:0,debt:0,owned:[],history:[],logs:['شروع بازی: ۶ میلیون تومان سرمایه و یک مغازه کوچک فرسوده به شما رسیده است.'],prices:[],properties:[],contract:null,starter:{condition:22,level:0,cost:9000000},materials:{cement:0,brick:0,steel:0,paint:0,food:0,packaging:0},projects:[],story:null,suggestions:[],reputation:{},gameMinutes:480,lastAccounting:null};
+let s={cash:30000000,day:1,staff:0,employees:[],jobAds:[],applicants:[],usedListings:[],usedItems:[],phoneChats:[],phoneTab:'market',profit:0,cost:0,debt:0,owned:[],history:[],logs:['شروع بازی: ۳۰ میلیون تومان سرمایه و یک مغازه کوچک فرسوده به شما رسیده است.'],prices:[],properties:[],contract:null,starter:{condition:22,level:0,cost:9000000},materials:{cement:0,brick:0,steel:0,paint:0,food:0,packaging:0},projects:[],story:null,suggestions:[],reputation:{},gameMinutes:480,lastAccounting:null};
 const storyScenarios=[
 {title:'سفارش فوری ساندویچ برای یک شرکت',story:'مدیر یک شرکت پخش برای جلسه شبانه، تعداد زیادی ساندویچ باکیفیت می‌خواهد. اگر کیفیت و زمان تحویل خوب باشد، احتمال تمدید همکاری وجود دارد.',task:'تأمین مواد اولیه و آماده‌سازی سفارش گروهی',cost:1800000,reward:5200000,days:2},
 {title:'قرارداد تجهیز دفتر مهندسی',story:'یک دفتر تازه‌تأسیس برای خرید سیستم‌های کامپیوتری و نصب شبکه به شما مراجعه کرده است.',task:'آماده‌سازی تجهیزات و پشتیبانی',cost:2600000,reward:6900000,days:2},
